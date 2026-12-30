@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UnyZERO APPS — Anime &amp; Manga Corner Hub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e63946'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4efe6' font-family='sans-serif' font-weight='900' font-size='30'%3EU0%3C/text%3E%3C/svg%3E" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@600;700;800&family=M+PLUS+1p:wght@700;800;900&family=Noto+Sans+JP:wght@700;900&family=Space+Grotesk:wght@600;700&display=swap');
+    :root {
+      --ink: #0a0a0e; --ink-soft: #14151e; --paper: #f6f0e4;
+      --crimson: #ff1e42; --cyan: #00e5ff; --gold: #ffd000;
+      --font-comic: 'Bangers', 'M PLUS 1p', sans-serif;
+      --font-jp: 'Noto Sans JP', 'M PLUS 1p', sans-serif;
+      --font-body: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--ink); color: var(--ink); font-family: var(--font-body); }
+    body { min-height: 100vh; background-color: var(--paper); background-image: radial-gradient(rgba(10,10,14,0.08) 1px, transparent 1px); background-size: 14px 14px; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .scroll-3d-stage { perspective: 1300px; perspective-origin: 50% 45%; }
+    .scroll-3d-item { transform-style: preserve-3d; will-change: transform; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    .topbar { position: sticky; top: 0; z-index: 100; background: var(--ink); color: var(--paper); border-bottom: 4px solid var(--crimson); }
+    .topbar-inner { max-width: 1380px; margin: 0 auto; padding: 0.8rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+    .brand { display: flex; align-items: center; gap: 0.85rem; }
+    .brand-mark { width: 44px; height: 44px; background: var(--gold); color: var(--ink); border: 3px solid var(--paper); box-shadow: 4px 4px 0 var(--crimson); display: grid; place-items: center; font-family: var(--font-comic); font-size: 1.45rem; transform: rotate(-4deg); }
+    .brand-name { font-family: var(--font-comic); font-size: 1.55rem; letter-spacing: 0.06em; color: var(--paper); display: block; line-height: 1; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.68rem; color: var(--cyan); letter-spacing: 0.12em; }
+    .nav-links { display: flex; align-items: center; gap: 0.6rem; }
+    .nav-btn { background: var(--ink-soft); border: 2px solid var(--paper); color: var(--paper); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; padding: 0.48rem 0.95rem; cursor: pointer; transform: skewX(-8deg); }
+    .nav-btn span { display: inline-block; transform: skewX(8deg); }
+    .nav-btn.active { background: var(--gold); color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--crimson); }
+    .search-wrap { position: relative; width: 230px; }
+    .search-input { width: 100%; background: var(--paper); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--cyan); color: var(--ink); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; padding: 0.48rem 0.85rem 0.48rem 2.1rem; outline: none; }
+    .search-icon { position: absolute; left: 0.7rem; top: 50%; transform: translateY(-50%); color: var(--ink); font-weight: 900; pointer-events: none; }
+
+    .hero { max-width: 1380px; margin: 1.75rem auto 2.5rem; padding: 0 1.5rem; }
+    .hero-frame { position: relative; min-height: 450px; background: var(--ink); border: 5px solid var(--ink); box-shadow: 10px 10px 0 var(--crimson), 14px 14px 0 var(--ink); overflow: hidden; display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; }
+    .hero-speedlines { position: absolute; inset: -30%; background: repeating-conic-gradient(from 0deg at 68% 48%, rgba(255,255,255,0.06) 0deg 1.2deg, transparent 1.2deg 6deg); pointer-events: none; z-index: 1; }
+    .hero-bg-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 26%; opacity: 0.72; filter: contrast(1.16) saturate(1.22); }
+    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(95deg, rgba(10,10,14,0.94) 0%, rgba(10,10,14,0.76) 50%, rgba(10,10,14,0.15) 100%); }
+    .manga-sfx { position: absolute; top: 1.25rem; right: 1.5rem; z-index: 3; font-family: var(--font-jp); font-weight: 900; font-size: 2.2rem; color: var(--gold); text-shadow: 3px 3px 0 var(--crimson), -2px -2px 0 var(--ink); transform: rotate(8deg); pointer-events: none; }
+    .hero-content { position: relative; z-index: 3; padding: 2.75rem 3rem; }
+    .hero-kicker { display: inline-block; background: var(--gold); color: var(--ink); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--crimson); font-family: var(--font-mono); font-size: 0.76rem; font-weight: 800; padding: 0.35rem 0.85rem; transform: skewX(-8deg); margin-bottom: 1.15rem; }
+    .hero-title { font-family: var(--font-comic); font-size: clamp(2.8rem, 5.2vw, 4.6rem); line-height: 0.95; letter-spacing: 0.04em; color: var(--paper); text-shadow: 5px 5px 0 var(--crimson); margin-bottom: 1.1rem; }
+    .hero-bubble { max-width: 500px; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--cyan); padding: 1rem 1.25rem; font-size: 0.96rem; font-weight: 600; line-height: 1.5; margin-bottom: 1.85rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--crimson); color: var(--paper); border: 3px solid var(--paper); box-shadow: 5px 5px 0 var(--gold); font-family: var(--font-comic); font-size: 1.25rem; letter-spacing: 0.07em; padding: 0.7rem 1.6rem; transform: skewX(-6deg); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--cyan); color: var(--ink); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--paper); font-family: var(--font-comic); font-size: 1.25rem; letter-spacing: 0.07em; padding: 0.7rem 1.5rem; transform: skewX(-6deg); }
+    .hero-stats { position: relative; z-index: 3; align-self: end; justify-self: end; padding: 2rem 2.25rem; display: flex; gap: 1rem; }
+    .stat-box { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--crimson); padding: 0.65rem 1.1rem; transform: rotate(-2deg); }
+    .stat-box.cyan { box-shadow: 5px 5px 0 var(--cyan); transform: rotate(2deg); }
+    .stat-num { font-family: var(--font-comic); font-size: 2rem; line-height: 1; }
+    .stat-label { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 800; }
+
+    .controls-bar { max-width: 1380px; margin: 0 auto 2.25rem; padding: 0 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .theme-pills { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .theme-chip { background: var(--paper); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); color: var(--ink); font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; padding: 0.45rem 0.9rem; cursor: pointer; }
+    .theme-chip.active { background: var(--crimson); color: var(--paper); box-shadow: 4px 4px 0 var(--ink); }
+    .scroll-hint { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; background: var(--ink); color: var(--gold); padding: 0.4rem 0.85rem; transform: skewX(-6deg); }
+
+    .catalog-section { max-width: 1380px; margin: 0 auto 4rem; padding: 0 1.5rem; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; background: var(--ink); color: var(--paper); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--gold); padding: 0.85rem 1.35rem; margin-bottom: 2rem; }
+    .section-title-wrap { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+    .section-title { font-family: var(--font-comic); font-size: 2rem; letter-spacing: 0.05em; color: var(--gold); }
+    .section-jp { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--cyan); }
+    .section-count { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 800; background: var(--crimson); color: var(--paper); padding: 0.25rem 0.65rem; border: 2px solid var(--paper); }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1.85rem; }
+    .corner-card { position: relative; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); overflow: hidden; cursor: pointer; }
+    .corner-card[data-theme="jjk"] { box-shadow: 8px 8px 0 var(--crimson); }
+    .corner-card[data-theme="demonslayer"] { box-shadow: 8px 8px 0 var(--cyan); }
+    .corner-card[data-theme="greatlord"] { box-shadow: 8px 8px 0 var(--gold); }
+    .card-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); border-bottom: 4px solid var(--ink); }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.08) saturate(1.15); }
+    .card-media::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(10,10,14,0.22) 1.2px, transparent 1.2px); background-size: 8px 8px; opacity: 0.25; pointer-events: none; }
+    .card-code { position: absolute; top: 0.65rem; left: 0.65rem; z-index: 2; background: var(--gold); color: var(--ink); border: 2px solid var(--ink); padding: 0.2rem 0.55rem; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 800; transform: skewX(-8deg); }
+    .card-anime-badge { position: absolute; bottom: 0.65rem; right: 0.65rem; z-index: 2; background: var(--ink); color: var(--paper); border: 2px solid var(--paper); padding: 0.22rem 0.6rem; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 800; }
+    .corner-card[data-theme="jjk"] .card-anime-badge { color: #ff6b81; border-color: var(--crimson); }
+    .corner-card[data-theme="demonslayer"] .card-anime-badge { color: var(--cyan); border-color: var(--cyan); }
+    .corner-card[data-theme="greatlord"] .card-anime-badge { color: var(--gold); border-color: var(--gold); }
+
+    .card-body { padding: 1.2rem 1.3rem 1.3rem; display: flex; flex-direction: column; flex: 1; background: var(--paper); }
+    .card-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.45rem; }
+    .card-title { font-family: var(--font-comic); font-size: 1.65rem; letter-spacing: 0.03em; color: var(--ink); }
+    .card-jp { font-family: var(--font-jp); font-size: 0.78rem; font-weight: 900; color: var(--crimson); }
+    .card-tagline { font-size: 0.92rem; font-weight: 600; line-height: 1.45; color: #2f313d; margin-bottom: 1.1rem; flex: 1; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 0.8rem; border-top: 2px dashed rgba(10,10,14,0.25); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; }
+    .card-tags { display: flex; gap: 0.45rem; color: #505363; }
+    .card-cta { background: var(--ink); color: var(--gold); padding: 0.3rem 0.7rem; border: 2px solid var(--ink); transform: skewX(-8deg); }
+
+    .site-footer { background: var(--ink); color: var(--paper); border-top: 4px solid var(--crimson); padding: 1.5rem; margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; }
+    @media (max-width: 900px) { .hero-frame { grid-template-columns: 1fr; } .hero-stats { justify-self: start; padding: 0 2rem 2rem; } }
+    @media (max-width: 680px) { .topbar-inner { flex-wrap: wrap; } .search-wrap { width: 100%; order: 3; } .card-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="scroll-3d-stage">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand">
+        <div class="brand-mark">U0</div>
+        <div><span class="brand-name">UnyZERO APPS</span><span class="brand-sub">ANIME CORNER // ようこそ</span></div>
+      </a>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-filter="all"><span>ALL [10]</span></button>
+        <button class="nav-btn" data-filter="app"><span>APPS &amp; WEBS [05]</span></button>
+        <button class="nav-btn" data-filter="game"><span>GAMES [05]</span></button>
+      </nav>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="search" id="search-input" class="search-input" placeholder="Search apps &amp; games..." />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-frame">
+        <img src="./hero_anime_corner_1798612606902.jpg" alt="UnyZERO Anime Corner" class="hero-bg-art" />
+        <div class="hero-scrim"></div>
+        <div class="hero-speedlines"></div>
+        <div class="manga-sfx">ドドド!!</div>
+        <div class="hero-content">
+          <div class="hero-kicker">ANIME CORNER // MANGA ISSUE #01</div>
+          <h1 class="hero-title">UNYZERO<br />APPS &amp; ARCADE</h1>
+          <p class="hero-bubble">A unified launchpad for custom web applications, interactive websites, and arcade games—drawn with a bold anime comic style!</p>
+          <div class="hero-actions">
+            <a href="#apps-section" class="btn-primary">EXPLORE APPS →</a>
+            <a href="#games-section" class="btn-secondary">ENTER GAMES</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box"><div class="stat-num">05</div><div class="stat-label">APPS &amp; WEBS</div></div>
+          <div class="stat-box cyan"><div class="stat-num">05</div><div class="stat-label">ARCADE GAMES</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-bar">
+      <div class="theme-pills">
+        <button class="theme-chip active" data-theme="all">ALL STYLES</button>
+        <button class="theme-chip" data-theme="jjk">CRIMSON INK</button>
+        <button class="theme-chip" data-theme="demonslayer">WATER &amp; BLADE</button>
+        <button class="theme-chip" data-theme="greatlord">GOLDEN SPIRIT</button>
+      </div>
+      <div class="scroll-hint">SCROLL FOR 3D PARALLAX DEPTH</div>
+    </section>
+
+    <section class="catalog-section" id="apps-section">
+      <div class="section-head">
+        <div class="section-title-wrap"><h2 class="section-title">APPS &amp; WEBSITES</h2><span class="section-jp">アプリ・ウェブ // /apps/app01–05</span></div>
+        <span class="section-count" id="apps-count">05 ITEMS</span>
+      </div>
+      <div class="card-grid" id="apps-grid"></div>
+    </section>
+
+    <section class="catalog-section" id="games-section">
+      <div class="section-head">
+        <div class="section-title-wrap"><h2 class="section-title">GAMES ARCADE</h2><span class="section-jp">ゲーム // /apps/game01–05</span></div>
+        <span class="section-count" id="games-count">05 ITEMS</span>
+      </div>
+      <div class="card-grid" id="games-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>UNYZERO APPS // ANIME CORNER HUB</span>
+    <span>ROUTES: /APPS/APP01–05 &amp; /APPS/GAME01–05</span>
+  </footer>
+
+  <script>
+    window.UNYZERO_CATALOG = [
+      { id: "app01", code: "APP // 01", type: "app", title: "Pixel Forge", jpTitle: "ピクセル工房", animeTheme: "jjk", animeBadge: "STUDIO // CODE", tagline: "A dark workspace for code and shaders.", tags: ["WebGL", "Workspace"], cover: "./app01_domain_studio_1798612629609.jpg" },
+      { id: "app02", code: "APP // 02", type: "app", title: "Paper Notes", jpTitle: "紙のノート", animeTheme: "demonslayer", animeBadge: "NOTES // CALM", tagline: "A calm markdown note vault.", tags: ["Productivity", "Markdown"], cover: "./app02_nichirin_notes_1798612616835.jpg" },
+      { id: "app03", code: "APP // 03", type: "app", title: "Coin Garden", jpTitle: "コインの庭", animeTheme: "greatlord", animeBadge: "MONEY // GROW", tagline: "Grow a garden as you save.", tags: ["Finance", "Gamified"], cover: "./app03_qiling_finance_1798612653834.jpg" },
+      { id: "app04", code: "APP // 04", type: "app", title: "Night Cinema", jpTitle: "夜の映画館", animeTheme: "jjk", animeBadge: "MEDIA // ROOM", tagline: "A cosy room for your watchlist.", tags: ["Media", "Audio"], cover: "./app04_akatsuki_stream_1798612665810.jpg" },
+      { id: "app05", code: "APP // 05", type: "app", title: "Lantern Cloud", jpTitle: "灯りクラウド", animeTheme: "demonslayer", animeBadge: "CLOUD // SHARE", tagline: "Quick links with a soft glow.", tags: ["Cloud", "Utility"], cover: "./app05_torii_cloud_1798612664255.jpg" },
+      { id: "game01", code: "GAME // 01", type: "game", title: "Neon Clash", jpTitle: "ネオン激突", animeTheme: "jjk", animeBadge: "ACTION // BRAWL", tagline: "Fast 2D arena brawler.", tags: ["Action", "Fighting"], cover: "./game01_cursed_clash.jpg" },
+      { id: "game02", code: "GAME // 02", type: "game", title: "Blade of Dawn", jpTitle: "暁の刃", animeTheme: "demonslayer", animeBadge: "ACTION // BOSS", tagline: "Parry, strike, survive.", tags: ["Boss Rush", "Katana"], cover: "./game02_blade_of_mist.jpg" },
+      { id: "game03", code: "GAME // 03", type: "game", title: "Little Legend", jpTitle: "小さな伝説", animeTheme: "greatlord", animeBadge: "RPG // COMEDY", tagline: "A light-hearted action RPG.", tags: ["Action RPG", "Comedy"], cover: "./game03_great_lord.jpg" },
+      { id: "game04", code: "GAME // 04", type: "game", title: "Kitsune Drift", jpTitle: "狐峠ドリフト", animeTheme: "jjk", animeBadge: "RACE // NIGHT", tagline: "Drift through midnight mountains.", tags: ["Racing", "Drift"], cover: "./game04_kitsune_drift.jpg" },
+      { id: "game05", code: "GAME // 05", type: "game", title: "Star Tactics", jpTitle: "星の戦術", animeTheme: "demonslayer", animeBadge: "TACTICS // GRID", tagline: "Plan each turn on the grid.", tags: ["Strategy", "Tactics"], cover: "./game05_shinigami_tactics.jpg" }
+    ];
+
+    (function () {
+      const catalog = window.UNYZERO_CATALOG;
+      const appsGrid = document.getElementById('apps-grid'), gamesGrid = document.getElementById('games-grid');
+      const appsSection = document.getElementById('apps-section'), gamesSection = document.getElementById('games-section');
+      const appsCount = document.getElementById('apps-count'), gamesCount = document.getElementById('games-count');
+      const searchInput = document.getElementById('search-input');
+      let activeCategory = 'all', activeTheme = 'all', searchQuery = '';
+
+      function render() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = catalog.filter(i => (activeCategory === 'all' || i.type === activeCategory) && (activeTheme === 'all' || i.animeTheme === activeTheme) && (!q || i.title.toLowerCase().includes(q) || i.tagline.toLowerCase().includes(q)));
+        const apps = filtered.filter(i => i.type === 'app'), games = filtered.filter(i => i.type === 'game');
+        const makeCard = (item) => {
+          const a = document.createElement('a');
+          a.href = item.id === 'game01' ? './game01/' : `./preview.html?id=${item.id}`;
+          a.className = 'corner-card scroll-3d-item';
+          a.dataset.theme = item.animeTheme;
+          a.innerHTML = `<div class="card-media"><img src="${item.cover}" alt="${item.title}" /><span class="card-code">${item.code}</span><span class="card-anime-badge">${item.animeBadge}</span></div><div class="card-body"><div class="card-title-row"><h3 class="card-title">${item.title}</h3><span class="card-jp">${item.jpTitle}</span></div><p class="card-tagline">${item.tagline}</p><div class="card-footer"><div class="card-tags">${item.tags.map(t=>`<span>#${t}</span>`).join('')}</div><span class="card-cta">PREVIEW →</span></div></div>`;
+          return a;
+        };
+        appsGrid.innerHTML = ''; gamesGrid.innerHTML = '';
+        apps.forEach(i => appsGrid.appendChild(makeCard(i)));
+        games.forEach(i => gamesGrid.appendChild(makeCard(i)));
+        appsCount.textContent = `${String(apps.length).padStart(2,'0')} ITEMS`;
+        gamesCount.textContent = `${String(games.length).padStart(2,'0')} ITEMS`;
+        appsSection.style.display = activeCategory === 'game' || !apps.length ? 'none' : 'block';
+        gamesSection.style.display = activeCategory === 'app' || !games.length ? 'none' : 'block';
+      }
+
+      document.querySelectorAll('.nav-btn[data-filter]').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn[data-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); activeCategory = btn.dataset.filter; render();
+      }));
+      document.querySelectorAll('.theme-chip[data-theme]').forEach(chip => chip.addEventListener('click', () => {
+        document.querySelectorAll('.theme-chip[data-theme]').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active'); activeTheme = chip.dataset.theme; render();
+      }));
+      searchInput.addEventListener('input', e => { searchQuery = e.target.value; render(); });
+      render();
+
+      let lastY = window.scrollY, vel = 0, raf = null;
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+      function tick() {
+        const y = window.scrollY, d = y - lastY; lastY = y; vel = vel * 0.78 + d * 0.35;
+        const hero = document.querySelector('.hero-bg-art');
+        if (hero) hero.style.transform = `translate3d(0, ${clamp(y*0.18,0,90)}px, 0) scale(1.06) rotateX(${clamp(vel*-0.06,-3,3)}deg)`;
+        const active = Math.abs(vel) > 0.18;
+        document.querySelectorAll('.scroll-3d-item').forEach((el, idx) => {
+          if (!active) { el.style.transform = ''; return; }
+          const r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+          const off = ((r.top + r.height/2) - vh/2) / (vh/2);
+          el.style.transform = `perspective(1200px) translate3d(0,0,${clamp(Math.abs(vel)*-0.45,-18,0)}px) rotateX(${clamp(-vel*0.22+off*-1.4,-7,7).toFixed(2)}deg) rotateY(${clamp((idx%3-1)*vel*0.08,-4,4).toFixed(2)}deg)`;
+        });
+        if (Math.abs(vel) > 0.08) raf = requestAnimationFrame(tick); else { vel = 0; document.querySelectorAll('.scroll-3d-item').forEach(e=>e.style.transform=''); raf = null; }
+      }
+      window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview — UnyZERO APPS</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e63946'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4efe6' font-family='sans-serif' font-weight='900' font-size='30'%3EU0%3C/text%3E%3C/svg%3E" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@600;700;800&family=M+PLUS+1p:wght@700;800;900&family=Noto+Sans+JP:wght@700;900&family=Space+Grotesk:wght@600;700&display=swap');
+    :root {
+      --ink: #0a0a0e; --paper: #f6f0e4;
+      --crimson: #ff1e42; --cyan: #00e5ff; --gold: #ffd000;
+      --theme-accent: var(--crimson);
+      --font-comic: 'Bangers', 'M PLUS 1p', sans-serif;
+      --font-jp: 'Noto Sans JP', 'M PLUS 1p', sans-serif;
+      --font-body: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; background-color: var(--paper); background-image: radial-gradient(rgba(10,10,14,0.08) 1px, transparent 1px); background-size: 14px 14px; color: var(--ink); font-family: var(--font-body); }
+    a { color: inherit; text-decoration: none; }
+    .topbar { position: sticky; top: 0; z-index: 100; background: var(--ink); color: var(--paper); border-bottom: 4px solid var(--crimson); }
+    .topbar-inner { max-width: 1220px; margin: 0 auto; padding: 0.8rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 0.85rem; }
+    .brand-mark { width: 44px; height: 44px; background: var(--gold); color: var(--ink); border: 3px solid var(--paper); box-shadow: 4px 4px 0 var(--crimson); display: grid; place-items: center; font-family: var(--font-comic); font-size: 1.45rem; transform: rotate(-4deg); }
+    .brand-name { font-family: var(--font-comic); font-size: 1.55rem; letter-spacing: 0.06em; color: var(--paper); display: block; line-height: 1; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.68rem; color: var(--cyan); }
+    .nav-btn { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; padding: 0.48rem 0.95rem; border: 2px solid var(--paper); background: #14151e; color: var(--paper); transform: skewX(-8deg); }
+    .preview-shell { max-width: 1220px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+    .breadcrumb { display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 800; }
+    .back-link { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 0.45rem 0.95rem; transform: skewX(-6deg); }
+    .preview-hero { position: relative; background: var(--ink); color: var(--paper); border: 5px solid var(--ink); box-shadow: 10px 10px 0 var(--theme-accent); overflow: hidden; margin-bottom: 2.25rem; }
+    .preview-banner { position: relative; aspect-ratio: 21 / 9; min-height: 260px; overflow: hidden; border-bottom: 4px solid var(--ink); }
+    .preview-banner img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.1) saturate(1.15); }
+    .preview-banner-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,14,0.1) 0%, rgba(10,10,14,0.92) 100%); }
+    .preview-header { position: relative; padding: 0 2.25rem 2.25rem; margin-top: -3.5rem; z-index: 2; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+    .preview-meta-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.75rem; }
+    .meta-tag { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; padding: 0.28rem 0.65rem; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+    .meta-tag.accent { background: var(--theme-accent); color: var(--ink); }
+    .preview-title { font-family: var(--font-comic); font-size: clamp(2.4rem, 4.4vw, 3.6rem); line-height: 0.98; letter-spacing: 0.04em; text-shadow: 4px 4px 0 var(--theme-accent); }
+    .preview-jp { font-family: var(--font-jp); font-size: 0.95rem; font-weight: 900; color: var(--gold); margin-top: 0.4rem; }
+    .launch-cluster { display: flex; flex-direction: column; align-items: flex-end; gap: 0.55rem; }
+    .btn-launch { display: inline-flex; align-items: center; gap: 0.7rem; background: var(--theme-accent); color: var(--ink); border: 3px solid var(--paper); box-shadow: 6px 6px 0 var(--gold); font-family: var(--font-comic); font-size: 1.45rem; letter-spacing: 0.06em; padding: 0.85rem 2rem; transform: skewX(-6deg); }
+    .route-hint { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--cyan); }
+    .preview-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 1.85rem; }
+    .panel-box { background: var(--paper); color: var(--ink); border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 1.75rem; }
+    .panel-heading { font-family: var(--font-comic); font-size: 1.5rem; letter-spacing: 0.05em; color: var(--ink); margin-bottom: 1rem; padding-bottom: 0.45rem; border-bottom: 3px solid var(--ink); }
+    .preview-description { font-size: 1rem; font-weight: 600; line-height: 1.7; color: #232530; margin-bottom: 1.6rem; }
+    .feature-list { list-style: none; display: grid; gap: 0.7rem; }
+    .feature-list li { display: flex; gap: 0.65rem; font-weight: 600; color: #2a2c38; }
+    .feature-list li::before { content: "⚡"; }
+    .spec-row { display: flex; justify-content: space-between; padding: 0.65rem 0; border-bottom: 2px dashed rgba(10,10,14,0.22); font-size: 0.88rem; }
+    .spec-key { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; color: #525566; }
+    .spec-val { font-family: var(--font-mono); font-weight: 800; color: var(--ink); }
+    .preview-pager { margin-top: 2.5rem; display: flex; justify-content: space-between; }
+    @media (max-width: 900px) { .preview-grid { grid-template-columns: 1fr; } .launch-cluster { align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand">
+        <div class="brand-mark">U0</div>
+        <div><span class="brand-name">UnyZERO APPS</span><span class="brand-sub">PREVIEW STAGE // プレビュー</span></div>
+      </a>
+      <a href="./" class="nav-btn">← BACK TO HUB</a>
+    </div>
+  </header>
+
+  <main class="preview-shell">
+    <div class="breadcrumb">
+      <a href="./" class="back-link">← ALL APPS &amp; GAMES</a>
+      <span id="breadcrumb-code">LOADING...</span>
+    </div>
+    <section class="preview-hero">
+      <div class="preview-banner"><img id="preview-img" src="" alt="" /><div class="preview-banner-overlay"></div></div>
+      <div class="preview-header">
+        <div>
+          <div class="preview-meta-badges">
+            <span class="meta-tag accent" id="preview-anime-badge">THEME</span>
+            <span class="meta-tag" id="preview-type-badge">TYPE</span>
+            <span class="meta-tag" id="preview-status-badge">LIVE</span>
+          </div>
+          <h1 class="preview-title" id="preview-title">Loading...</h1>
+          <div class="preview-jp" id="preview-jp"></div>
+        </div>
+        <div class="launch-cluster">
+          <a href="#" class="btn-launch" id="btn-launch"><span id="launch-label">LAUNCH</span><span>→</span></a>
+          <span class="route-hint" id="route-hint">Target: /apps/app01/</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-grid">
+      <div class="panel-box">
+        <h2 class="panel-heading">OVERVIEW &amp; CAPABILITIES</h2>
+        <p class="preview-description" id="preview-desc"></p>
+        <h3 class="panel-heading">KEY FEATURES</h3>
+        <ul class="feature-list" id="preview-features"></ul>
+      </div>
+      <aside class="panel-box">
+        <h2 class="panel-heading">SPECIFICATIONS</h2>
+        <div class="spec-row"><span class="spec-key">CATALOG ID</span><span class="spec-val" id="spec-id">—</span></div>
+        <div class="spec-row"><span class="spec-key">CATEGORY</span><span class="spec-val" id="spec-cat">—</span></div>
+        <div class="spec-row"><span class="spec-key">ANIME STYLE</span><span class="spec-val" id="spec-style">—</span></div>
+        <div class="spec-row"><span class="spec-key">VERSION</span><span class="spec-val" id="spec-version">—</span></div>
+        <div class="spec-row"><span class="spec-key">ROUTE PATH</span><span class="spec-val" id="spec-path">—</span></div>
+      </aside>
+    </section>
+
+    <nav class="preview-pager">
+      <a href="#" class="back-link" id="prev-item">← PREVIOUS</a>
+      <a href="#" class="back-link" id="next-item">NEXT →</a>
+    </nav>
+  </main>
+
+  <script>
+    const CATALOG = [
+      { id: "app01", code: "APP // 01", type: "app", title: "Pixel Forge", jpTitle: "ピクセル工房", animeTheme: "jjk", animeBadge: "STUDIO // CODE", description: "A sample creative coding space for trying shaders and canvas ideas.", features: ["Real-time GLSL & Canvas shader sandbox", "Obsidian ink-contrast syntax theme", "Instant command sigil palette (Ctrl+K)", "Zero-latency local project snapshots"], version: "v2.4.0", status: "COMING SOON", cover: "./app01_domain_studio_1798612629609.jpg", launchPath: "/apps/app01/" },
+      { id: "app02", code: "APP // 02", type: "app", title: "Paper Notes", jpTitle: "紙のノート", animeTheme: "demonslayer", animeBadge: "NOTES // CALM", description: "A sample notebook app for linked notes and focus sessions.", features: ["Bidirectional wiki-links & graph view", "Taisho Washi & Night Mist dual themes", "Focus Breathing Pomodoro timer", "Instant Markdown & PDF scroll export"], version: "v1.9.2", status: "COMING SOON", cover: "./app02_nichirin_notes_1798612616835.jpg", launchPath: "/apps/app02/" },
+      { id: "app03", code: "APP // 03", type: "app", title: "Coin Garden", jpTitle: "コインの庭", animeTheme: "greatlord", animeBadge: "MONEY // GROW", description: "A sample budget tracker where savings goals grow a small garden.", features: ["Spirit-Stone savings streak & milestones", "Witty System-UI budget alerts", "Visual cashflow breakdown", "Offline-first encrypted ledger"], version: "v1.5.0", status: "COMING SOON", cover: "./app03_qiling_finance_1798612653834.jpg", launchPath: "/apps/app03/" },
+      { id: "app04", code: "APP // 04", type: "app", title: "Night Cinema", jpTitle: "夜の映画館", animeTheme: "jjk", animeBadge: "MEDIA // ROOM", description: "A sample media hub for watchlists and playlists.", features: ["Seasonal watchlist & episode progress", "Audio-reactive crimson waveform player", "Sakuga timestamp bookmarking", "Keyboard-driven theater mode"], version: "v3.0.1", status: "COMING SOON", cover: "./app04_akatsuki_stream_1798612665810.jpg", launchPath: "/apps/app04/" },
+      { id: "app05", code: "APP // 05", type: "app", title: "Lantern Cloud", jpTitle: "灯りクラウド", animeTheme: "demonslayer", animeBadge: "CLOUD // SHARE", description: "A sample portal for sharing builds and screenshots.", features: ["Drag-and-drop asset staging", "One-click shareable route links", "Auto-expiring lantern links", "Lightweight zero-bloat interface"], version: "v1.2.0", status: "COMING SOON", cover: "./app05_torii_cloud_1798612664255.jpg", launchPath: "/apps/app05/" },
+      { id: "game01", code: "GAME // 01", type: "game", title: "Neon Clash", jpTitle: "ネオン激突", animeTheme: "jjk", animeBadge: "ACTION // BRAWL", description: "A sample arena fighting game built around timing.", features: ["60 FPS canvas combat", "Precision timing hits", "Stage transformations", "2-player and boss modes"], version: "v1.4.0", status: "COMING SOON", cover: "./game01_cursed_clash.jpg", launchPath: "/apps/game01/play/" },
+      { id: "game02", code: "GAME // 02", type: "game", title: "Blade of Dawn", jpTitle: "暁の刃", animeTheme: "demonslayer", animeBadge: "ACTION // BOSS", description: "A sample boss rush game with sword parries.", features: ["Sword deflect system", "5 boss fights", "Water and mist trails", "No-hit challenge"], version: "v1.1.8", status: "COMING SOON", cover: "./game02_blade_of_mist.jpg", launchPath: "/apps/game02/" },
+      { id: "game03", code: "GAME // 03", type: "game", title: "Little Legend", jpTitle: "小さな伝説", animeTheme: "greatlord", animeBadge: "RPG // COMEDY", description: "A sample action RPG with a cheeky young hero.", features: ["Charge meter from taunts", "Sword and charm combat", "Upgrade skill tree", "Endless dungeon mode"], version: "v0.9.5", status: "COMING SOON", cover: "./game03_great_lord.jpg", launchPath: "/apps/game03/" },
+      { id: "game04", code: "GAME // 04", type: "game", title: "Kitsune Drift", jpTitle: "狐峠ドリフト", animeTheme: "jjk", animeBadge: "RACE // NIGHT", description: "A sample night mountain racing game.", features: ["Arcade-tight drift physics", "Cel-shaded midnight touge tracks", "Ghost replay leaderboards", "Custom anime livery & rim-glow"], version: "v2.0.0", status: "COMING SOON", cover: "./game04_kitsune_drift.jpg", launchPath: "/apps/game04/" },
+      { id: "game05", code: "GAME // 05", type: "game", title: "Star Tactics", jpTitle: "星の戦術", animeTheme: "demonslayer", animeBadge: "TACTICS // GRID", description: "A sample turn-based strategy game.", features: ["Isometric grid tactical combat", "Elemental seal-pillar chain reactions", "12 handcrafted exorcism stages", "Quick-save mid-battle turns"], version: "v1.0.4", status: "COMING SOON", cover: "./game05_shinigami_tactics.jpg", launchPath: "/apps/game05/" }
+    ];
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id') || 'app01';
+    const idx = Math.max(0, CATALOG.findIndex(x => x.id === id));
+    const item = CATALOG[idx];
+    const themes = { jjk: ['#ff1e42', 'Crimson Ink'], demonslayer: ['#00e5ff', 'Water & Blade'], greatlord: ['#ffd000', 'Golden Spirit'] };
+    const t = themes[item.animeTheme] || themes.jjk;
+    document.documentElement.style.setProperty('--theme-accent', t[0]);
+    document.title = `${item.title} — Preview | UnyZERO APPS`;
+    document.getElementById('breadcrumb-code').textContent = `${item.code} // PREVIEW`;
+    document.getElementById('preview-img').src = item.cover;
+    document.getElementById('preview-anime-badge').textContent = item.animeBadge;
+    document.getElementById('preview-type-badge').textContent = item.type === 'game' ? 'GAME' : 'APP / WEB';
+    document.getElementById('preview-status-badge').textContent = item.status;
+    document.getElementById('preview-title').textContent = item.title;
+    document.getElementById('preview-jp').textContent = item.jpTitle;
+    document.getElementById('preview-desc').textContent = item.description;
+    document.getElementById('btn-launch').href = item.launchPath;
+    document.getElementById('launch-label').textContent = 'COMING SOON';
+    document.getElementById('route-hint').textContent = `Target Route: ${item.launchPath}`;
+    document.getElementById('preview-features').innerHTML = item.features.map(f => `<li>${f}</li>`).join('');
+    document.getElementById('spec-id').textContent = item.id.toUpperCase();
+    document.getElementById('spec-cat').textContent = item.type === 'game' ? 'Arcade Game' : 'App / Website';
+    document.getElementById('spec-style').textContent = t[1];
+    document.getElementById('spec-version').textContent = item.version;
+    document.getElementById('spec-path').textContent = item.launchPath;
+    const prev = CATALOG[(idx - 1 + CATALOG.length) % CATALOG.length];
+    const next = CATALOG[(idx + 1) % CATALOG.length];
+    document.getElementById('prev-item').href = `./preview.html?id=${prev.id}`;
+    document.getElementById('prev-item').textContent = `← ${prev.title}`;
+    document.getElementById('next-item').href = `./preview.html?id=${next.id}`;
+    document.getElementById('next-item').textContent = `${next.title} →`;
+  </script>
+</body>
+</html>
