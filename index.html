@@ -95,51 +95,6 @@
     .comic-foot{display:flex;justify-content:space-between;gap:25px;align-items:center;margin-top:30px;color:#b9aebe;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
     .comic-foot strong{color:var(--gold)}
 
-    /* UNYZERO ORIGIN STORY — five-panel comic */
-    .comic-stage.origin-stage{height:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;align-items:stretch}
-    .origin-panel{grid-column:span 2;min-width:0;min-height:440px;display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate;background:var(--paper);color:var(--ink);border:2px solid var(--paper);box-shadow:7px 7px 0 rgba(0,0,0,.22);clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);transition:transform .28s,box-shadow .28s}
-    .origin-panel:nth-child(1){transform:rotate(-1deg) translateY(9px)}
-    .origin-panel:nth-child(2){transform:rotate(.7deg) translateY(-4px)}
-    .origin-panel:nth-child(3){transform:rotate(1deg) translateY(12px)}
-    .origin-panel:nth-child(4){grid-column:span 3;min-height:350px;display:grid;grid-template-columns:1.05fr .95fr;transform:rotate(-.5deg) translateY(2px)}
-    .origin-panel:nth-child(5){grid-column:span 3;min-height:350px;display:grid;grid-template-columns:1.02fr .98fr;background:var(--red);color:#fff;border-color:var(--paper);transform:rotate(.5deg) translateY(8px)}
-    .origin-panel:hover{z-index:5;transform:translateY(-7px) rotate(0);box-shadow:10px 14px 0 rgba(0,0,0,.25)}
-    .origin-art{height:248px;min-height:248px;position:relative;overflow:hidden;border-bottom:2px solid var(--ink);background:var(--lav)}
-    .origin-panel:nth-child(2) .origin-art{background:#211b2a;border-color:#fff}
-    .origin-panel:nth-child(3) .origin-art{background:var(--sky)}
-    .origin-panel:nth-child(4) .origin-art{height:100%;min-height:350px;border:0;border-right:2px solid var(--ink);background:var(--paper-2)}
-    .origin-panel:nth-child(5) .origin-art{height:100%;min-height:350px;border:0;border-right:2px solid rgba(255,255,255,.45);background:linear-gradient(145deg,#e84b62 0%,#b93458 62%,#5a315f 100%)}
-    .origin-art svg{width:100%;height:100%;max-width:none;display:block}
-    .origin-copy{padding:18px 20px 22px;display:flex;flex:1;flex-direction:column;align-items:flex-start;background:var(--paper)}
-    .origin-panel:nth-child(2) .origin-copy{background:#d9ccf1}
-    .origin-panel:nth-child(3) .origin-copy{background:#dce9f3}
-    .origin-panel:nth-child(4) .origin-copy{justify-content:center;background:var(--paper-2)}
-    .origin-panel:nth-child(5) .origin-copy{justify-content:center;background:transparent;color:#fff;padding:clamp(20px,3vw,34px)}
-    .origin-chapter{display:flex;align-items:center;gap:8px;margin-bottom:10px;font:700 9px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#796c82}
-    .origin-chapter::before{content:"";width:20px;height:2px;background:var(--red)}
-    .origin-panel:nth-child(5) .origin-chapter{color:#ffe7e9}
-    .origin-panel h3{margin:0 0 10px;font:900 clamp(27px,3vw,39px)/.88 var(--display);letter-spacing:-.02em;text-transform:uppercase}
-    .origin-panel:nth-child(4) h3,.origin-panel:nth-child(5) h3{font-size:clamp(31px,3.8vw,49px)}
-    .origin-panel p{margin:0;color:#5e5565;font:500 12px/1.65 var(--body)}
-    .origin-panel .origin-si{display:block;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(33,27,42,.2);color:#756a7a;font:600 10px/1.7 var(--body)}
-    .origin-panel:nth-child(5) p,.origin-panel:nth-child(5) .origin-si{color:#fff}
-    .origin-panel:nth-child(5) .origin-si{border-color:rgba(255,255,255,.35)}
-    .origin-sfx{position:absolute;z-index:3;top:14px;right:14px;padding:6px 9px;background:var(--gold);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);color:var(--ink);font:900 12px var(--display);letter-spacing:.08em;transform:rotate(5deg)}
-    .origin-panel:nth-child(2) .origin-sfx{background:var(--red);color:#fff;border-color:#fff;box-shadow:3px 3px 0 #fff}
-    .origin-wordmark{display:block;margin:7px 0 13px;font:900 clamp(42px,6vw,72px)/.78 var(--display);letter-spacing:-.045em;text-transform:uppercase;color:#fff;text-shadow:4px 4px 0 var(--ink),7px 7px 0 rgba(33,27,42,.3)}
-    .origin-wordmark span{color:var(--gold)}
-    .origin-tagline{display:inline-block;margin-top:14px;padding:8px 12px;background:var(--paper);color:var(--ink);font:900 12px var(--mono);letter-spacing:.02em;box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg)}
-    .origin-final-stamp{display:inline-block;margin-top:15px;padding:5px 9px;border:1px solid rgba(255,255,255,.65);font:9px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#fff}
-    .origin-panel .drawn-line{stroke-dasharray:500;stroke-dashoffset:500;animation:drawOrigin 2.2s ease forwards}
-    .origin-panel.in .drawn-line{stroke-dashoffset:0}
-    @keyframes drawOrigin{to{stroke-dashoffset:0}}
-    .origin-boy{transform-box:fill-box;transform-origin:center;animation:originBreathe 4s ease-in-out infinite}
-    @keyframes originBreathe{50%{transform:translateY(-3px)}}
-    .origin-panel:nth-child(2) .origin-boy{animation-delay:.5s}
-    .origin-panel:nth-child(5) .origin-boy{animation-delay:1s}
-    .origin-panel:nth-child(5) .origin-panel h3{color:#fff}
-    .comic-foot .story-note{color:#d9ccf1}
-
     /* COLLECTIONS */
     .collection{padding:112px 0 115px;position:relative}
     .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:37px}
@@ -216,23 +171,6 @@
       .apps-band{padding:82px 0}.apps-band::before{font-size:72px;top:20px}.app-card{min-height:220px}.manifesto{padding:80px 0}.manifesto-grid{grid-template-columns:1fr;gap:30px}.manifesto h2{font-size:clamp(55px,14vw,78px)}.step{grid-template-columns:37px 1fr auto;padding:12px}.step-num{font-size:23px}
       .footer-main{display:block}.footer-brand{font-size:66px;margin-bottom:22px}.footer-bottom{font-size:8px;flex-direction:column;gap:10px}.back-top{align-self:flex-start}
     }
-    @media(max-width:900px){
-      .comic-stage.origin-stage{grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
-      .origin-panel{grid-column:span 3;min-height:420px}
-      .origin-panel:nth-child(4),.origin-panel:nth-child(5){grid-column:span 3;min-height:370px}
-      .origin-panel h3{font-size:clamp(28px,4vw,39px)}
-    }
-    @media(max-width:680px){
-      .comic-stage.origin-stage{display:grid;grid-template-columns:1fr;gap:17px}
-      .origin-panel,.origin-panel:nth-child(4),.origin-panel:nth-child(5){grid-column:1;display:flex;min-height:0;transform:none}
-      .origin-art,.origin-panel:nth-child(4) .origin-art,.origin-panel:nth-child(5) .origin-art{height:220px;min-height:220px;border:0;border-bottom:2px solid var(--ink)}
-      .origin-panel:nth-child(5) .origin-art{border-color:rgba(255,255,255,.45)}
-      .origin-copy{padding:17px 18px 21px}
-      .origin-panel h3,.origin-panel:nth-child(4) h3,.origin-panel:nth-child(5) h3{font-size:36px}
-      .origin-wordmark{font-size:64px}
-      .origin-panel:nth-child(5) .origin-copy{padding:22px 19px 25px}
-    }
-
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   
 
@@ -333,6 +271,63 @@
 #games .section-head h2,#apps .section-head h2{font-size:clamp(62px,9.4vw,122px)}
 #games .collection-kicker,#apps .collection-kicker{max-width:720px}
 @media(max-width:600px){#games .section-head h2,#apps .section-head h2{font-size:17vw}#games.collection{padding-bottom:110px}#apps.apps-band{padding-bottom:125px}}
+
+
+    /* UNYZERO ORIGIN STORY — illustrated five-chapter anime comic */
+    .comic-stage.origin-stage{height:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:stretch;padding:6px 4px 12px}
+    .origin-panel{grid-column:span 5;min-width:0;display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate;background:#fbf8f2;color:var(--ink);border:2px solid var(--ink);box-shadow:7px 7px 0 rgba(33,27,42,.18);clip-path:polygon(2.5% 0,100% 0,97.5% 100%,0 100%);transition:transform .3s ease,box-shadow .3s ease}
+    .origin-panel:nth-child(2),.origin-panel:nth-child(4){grid-column:span 7}
+    .origin-panel:nth-child(1){transform:rotate(-.7deg) translateY(7px)}
+    .origin-panel:nth-child(2){transform:rotate(.45deg) translateY(-2px)}
+    .origin-panel:nth-child(3){transform:rotate(.55deg) translateY(5px)}
+    .origin-panel:nth-child(4){transform:rotate(-.35deg) translateY(1px)}
+    .origin-panel:hover{z-index:5;transform:translateY(-7px) rotate(0);box-shadow:11px 14px 0 rgba(33,27,42,.2)}
+    .origin-art{height:clamp(220px,26vw,330px);min-height:220px;position:relative;overflow:hidden;background:var(--lav);border-bottom:2px solid var(--ink)}
+    .origin-art img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+    .origin-panel:hover .origin-art img{transform:scale(1.045)}
+    .origin-art::after{content:"";position:absolute;inset:45% 0 0;pointer-events:none;background:linear-gradient(transparent,rgba(33,27,42,.28));opacity:.7}
+    .origin-stamp{position:absolute;z-index:2;top:13px;left:14px;padding:6px 9px;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:800 9px var(--mono);letter-spacing:.12em;color:var(--ink);transform:rotate(-3deg)}
+    .origin-sfx{position:absolute;z-index:2;right:14px;bottom:14px;padding:6px 10px;background:var(--gold);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);color:var(--ink);font:900 17px var(--display);letter-spacing:.06em;transform:rotate(4deg)}
+    .origin-copy{padding:clamp(18px,2.5vw,27px);display:flex;flex:1;flex-direction:column;align-items:flex-start;background:#fbf8f2}
+    .origin-chapter{display:flex;align-items:center;gap:8px;margin-bottom:12px;font:700 9px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#796c82}
+    .origin-chapter::before{content:"";width:20px;height:2px;background:var(--red)}
+    .origin-panel h3{margin:0 0 13px;font:900 clamp(34px,4vw,52px)/.84 var(--display);letter-spacing:-.025em;text-transform:uppercase;color:var(--ink)}
+    .origin-panel p{margin:0;color:#5e5565;font:500 13px/1.7 var(--body)}
+    .origin-panel .origin-si{display:block;margin-top:12px;padding-top:11px;border-top:1px dashed rgba(33,27,42,.24);color:#756a7a;font:600 11px/1.8 var(--body)}
+    .origin-panel strong{color:var(--red);font-weight:800}
+    .origin-final{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(300px,.96fr);min-height:360px;background:var(--ink);color:var(--paper);border-color:var(--paper);box-shadow:8px 8px 0 var(--red);transform:rotate(.2deg) translateY(4px)}
+    .origin-final .origin-art{height:100%;min-height:360px;border:0;border-right:2px solid rgba(255,255,255,.2);background:#281d35}
+    .origin-final .origin-art img{object-position:center}
+    .origin-final .origin-art::after{background:linear-gradient(90deg,transparent,rgba(33,27,42,.14))}
+    .origin-final .origin-copy{justify-content:center;padding:clamp(23px,3.5vw,45px);background:linear-gradient(145deg,#2b2136,#17131f);color:#fff}
+    .origin-final .origin-chapter{color:#d9ccf1}
+    .origin-final .origin-panel h3,.origin-final h3{color:#fff}
+    .origin-final p{color:#e1d8e7}
+    .origin-final .origin-si{color:#d4c8dc;border-color:rgba(255,255,255,.26)}
+    .origin-pretitle{font:700 9px var(--mono)!important;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)!important;margin:0 0 10px!important}
+    .origin-wordmark{font:900 clamp(58px,7vw,94px)/.78 var(--display)!important;letter-spacing:-.045em!important;text-transform:uppercase;margin:0 0 19px!important;color:#fff!important;text-shadow:4px 4px 0 #09070c}
+    .origin-wordmark span{color:var(--red)}
+    .origin-tagline{display:inline-block;margin-top:18px;padding:10px 15px;background:var(--gold);color:var(--ink);font:900 12px var(--mono);letter-spacing:.02em;box-shadow:4px 4px 0 #08060b;transform:rotate(-2deg)}
+    .origin-final-stamp{display:block;margin-top:17px;color:#b8a9c3;font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+    .comic-foot .story-note{color:var(--lav)}
+    @media(max-width:900px){
+      .comic-stage.origin-stage{gap:14px}
+      .origin-panel,.origin-panel:nth-child(2),.origin-panel:nth-child(3),.origin-panel:nth-child(4){grid-column:span 6}
+      .origin-art{height:clamp(210px,30vw,285px)}
+      .origin-final{grid-column:1 / -1;grid-template-columns:1fr 1fr}
+      .origin-final .origin-art{min-height:340px}
+    }
+    @media(max-width:680px){
+      .comic-stage.origin-stage{display:grid;grid-template-columns:1fr;gap:17px;padding:4px 2px 10px}
+      .origin-panel,.origin-panel:nth-child(2),.origin-panel:nth-child(3),.origin-panel:nth-child(4),.origin-final{grid-column:1;display:flex;min-height:0;transform:none}
+      .origin-art,.origin-final .origin-art{height:auto;min-height:0;aspect-ratio:1.28/1;border:0;border-bottom:2px solid var(--ink)}
+      .origin-final .origin-art{aspect-ratio:1.65/1;border-color:rgba(255,255,255,.2)}
+      .origin-copy,.origin-final .origin-copy{padding:18px 18px 22px}
+      .origin-panel h3{font-size:39px}
+      .origin-wordmark{font-size:70px!important}
+      .origin-panel p{font-size:12px}
+      .origin-panel .origin-si{font-size:10px}
+    }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@700;800&family=Noto+Sans+JP:wght@900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@900&display=swap" rel="stylesheet">
@@ -399,141 +394,84 @@
       <div class="wrap">
         <div class="universe-head reveal">
           <div><div class="eyebrow">A short origin story · five chapters</div><h2>Enter the<br><span>universe.</span></h2></div>
-          <p class="universe-intro">Before the name had a place, it was a small idea that refused to disappear. Follow the clues — the final panel holds the reveal.</p>
+          <p class="universe-intro">It began with a name that was already taken. Follow five small moments that became something bigger — the final chapter holds the reveal.</p>
         </div>
-        <div class="comic-stage origin-stage" aria-label="Five-panel comic telling the origin story of UnyZERO">
-          <article class="origin-panel reveal" data-delay="1">
+
+        <div class="comic-stage origin-stage" aria-label="Five illustrated anime comic chapters telling the origin of UnyZERO">
+          <article class="origin-panel origin-one reveal" data-delay="1">
             <div class="origin-art">
+              <img src="./assets/origin/chapter-01.webp" alt="A young artist in a black hoodie with red trim sees that the username he wanted is unavailable on his laptop." loading="lazy" decoding="async">
+              <span class="origin-stamp">CHAPTER 01</span>
               <span class="origin-sfx">NOPE!</span>
-              <svg viewBox="0 0 520 310" role="img" aria-label="A young creator tries to claim the username ZERO, but it is unavailable">
-                <defs><linearGradient id="os1bg" x2="1" y2="1"><stop stop-color="#d9ccf1"/><stop offset="1" stop-color="#a58acb"/></linearGradient></defs>
-                <path d="M0 0H520V310H0Z" fill="url(#os1bg)"/>
-                <path d="M0 42L520 0M0 105L520 63M0 168L520 126" stroke="#fff" stroke-width="2" opacity=".28"/>
-                <circle cx="425" cy="48" r="64" fill="#f2c56b" opacity=".7"/>
-                <path d="M45 235H475L505 310H15Z" fill="#211b2a"/>
-                <path d="M160 188H396L422 253H136Z" fill="#33283d" stroke="#211b2a" stroke-width="7"/>
-                <path d="M174 199H380L398 241H158Z" fill="#dce9f3"/>
-                <rect x="207" y="207" width="144" height="22" rx="3" fill="#fff" stroke="#211b2a" stroke-width="2"/>
-                <text x="222" y="223" fill="#211b2a" font-size="15" font-family="monospace" font-weight="bold">ZERO</text>
-                <rect x="214" y="232" width="133" height="9" rx="2" fill="#e84b62"/>
-                <text x="221" y="239" fill="#fff" font-size="6.5" font-family="monospace">USERNAME UNAVAILABLE</text>
-                <path d="M254 253L253 273H312L311 253" fill="#bba5e4" stroke="#211b2a" stroke-width="5"/>
-                <g class="origin-boy" stroke="#211b2a" stroke-width="6" stroke-linejoin="round">
-                  <path d="M65 212Q73 173 115 170Q158 173 163 224L168 271H54Z" fill="#5c4777"/>
-                  <path d="M78 181Q64 150 85 119Q100 93 135 103Q164 111 163 145L150 177Z" fill="#211b2a"/>
-                  <ellipse cx="119" cy="137" rx="32" ry="39" fill="#d9aa87"/>
-                  <path d="M87 132Q82 95 121 91Q158 91 162 121L145 114L129 104L109 119L92 119Z" fill="#211b2a"/>
-                  <path d="M140 145L152 149" stroke="#211b2a" stroke-width="4"/>
-                  <path d="M89 202Q112 188 145 203" fill="none" stroke="#bba5e4" stroke-width="8"/>
-                  <path d="M151 219L190 227" fill="none" stroke="#d9aa87" stroke-width="13" stroke-linecap="round"/>
-                </g>
-                <path d="M180 78L200 60L216 80" fill="none" stroke="#e84b62" stroke-width="5"/>
-                <text x="28" y="33" fill="#211b2a" font-family="monospace" font-size="11" letter-spacing="2">THE FIRST ATTEMPT</text>
-              </svg>
             </div>
-            <div class="origin-copy"><div class="origin-chapter">Chapter 01 · The name was taken</div><h3>One name.<br>No vacancy.</h3><p>He wanted a simple Telegram username: ZERO. But someone had already claimed it. The first idea hit a dead end.</p><span class="origin-si" lang="si">Telegram username එකට ඔහුට ඕන වුණේ එකම නමයි — ZERO. ඒත් ඒ නම කලින්ම කෙනෙක් අරගෙන තිබුණා.</span></div>
+            <div class="origin-copy">
+              <div class="origin-chapter">01 / The first obstacle</div>
+              <h3>The name<br>was taken.</h3>
+              <p>He wanted one simple Telegram username: <strong>ZERO</strong>. But the name was already taken. So he paused and looked for another way.</p>
+              <p class="origin-si" lang="si">Telegram username එකකට ඔහුට ඕනෑ වුණේ එක නමක් විතරයි: <strong>ZERO</strong>. ඒත් ඒ නම දැනටමත් වෙන කෙනෙක් අරගෙන තිබුණා. ඒ නිසා ඔහු වෙනත් අදහසක් හොයන්න පටන් ගත්තා.</p>
+            </div>
           </article>
 
-          <article class="origin-panel reveal" data-delay="2">
+          <article class="origin-panel origin-two reveal" data-delay="2">
             <div class="origin-art">
-              <span class="origin-sfx">WHOOSH!</span>
-              <svg viewBox="0 0 520 310" role="img" aria-label="The boy looks out at a vast universe filled with stars and planets">
-                <defs><radialGradient id="os2sky"><stop stop-color="#76568d"/><stop offset="1" stop-color="#211b2a"/></radialGradient></defs>
-                <rect width="520" height="310" fill="url(#os2sky)"/>
-                <circle cx="372" cy="122" r="89" fill="#d9ccf1" opacity=".18"/>
-                <circle cx="372" cy="122" r="62" fill="none" stroke="#d9ccf1" stroke-width="2" opacity=".55"/>
-                <circle cx="372" cy="122" r="39" fill="#f2c56b" opacity=".9"/>
-                <path d="M307 124Q372 91 438 124" fill="none" stroke="#e84b62" stroke-width="7"/>
-                <ellipse cx="372" cy="122" rx="112" ry="33" transform="rotate(-22 372 122)" fill="none" stroke="#bba5e4" stroke-width="3"/>
-                <g fill="#fff"><circle cx="67" cy="66" r="3"/><circle cx="155" cy="43" r="2"/><circle cx="236" cy="91" r="3"/><circle cx="462" cy="43" r="2"/><circle cx="474" cy="218" r="3"/><circle cx="294" cy="35" r="2"/><circle cx="209" cy="169" r="2"/></g>
-                <g stroke="#f2c56b" stroke-width="2"><path d="M65 93V111M56 102H74M463 83V101M454 92H472M256 203V219M248 211H264"/></g>
-                <path d="M0 265L98 227L156 246L221 209L288 255L355 227L520 263V310H0Z" fill="#17131e"/>
-                <g class="origin-boy" stroke="#100e16" stroke-width="6" stroke-linejoin="round">
-                  <path d="M96 245Q110 195 156 191Q202 194 211 248L220 310H84Z" fill="#5b4775"/>
-                  <circle cx="155" cy="166" r="38" fill="#d9aa87"/>
-                  <path d="M117 168Q104 117 148 119Q190 107 198 151L180 139L161 132L143 149L120 145Z" fill="#100e16"/>
-                  <path d="M126 214L155 239L183 214" fill="none" stroke="#bba5e4" stroke-width="8"/>
-                </g>
-                <text x="25" y="30" fill="#d9ccf1" font-family="monospace" font-size="11" letter-spacing="2">LOOK UP</text>
-              </svg>
+              <img src="./assets/origin/chapter-02.webp" alt="The same young artist looks out across a vast purple and pink galaxy with floating islands and planets." loading="lazy" decoding="async">
+              <span class="origin-stamp">CHAPTER 02</span>
+              <span class="origin-sfx">INFINITE</span>
             </div>
-            <div class="origin-copy"><div class="origin-chapter">Chapter 02 · A universe in mind</div><h3>Look up.<br>Think bigger.</h3><p>He had always loved the universe. While searching for another piece to complete the name, one small word came to mind: UNI.</p><span class="origin-si" lang="si">විශ්වයට තිබුණු ආසාව නිසා ඊළඟ අදහස හිතට ආවා — UNI. නමට අවශ්‍ය අලුත් කොටස ලැබුණා.</span></div>
+            <div class="origin-copy">
+              <div class="origin-chapter">02 / A universe in mind</div>
+              <h3>A universe<br>in mind.</h3>
+              <p>He had always loved the universe. That feeling sparked one small thought: <strong>“Uni.”</strong> Maybe the answer was closer than he thought.</p>
+              <p class="origin-si" lang="si">ඔහු හැමදාමත් විශ්වයට ආදරය කළා. ඒ ආසාවෙන් හිතට ආවේ පුංචි අදහසක්: <strong>“Uni.”</strong> සමහරවිට හොයමින් හිටපු පිළිතුර ළඟම තිබුණා.</p>
+            </div>
           </article>
 
-          <article class="origin-panel reveal" data-delay="3">
+          <article class="origin-panel origin-three reveal" data-delay="1">
             <div class="origin-art">
-              <span class="origin-sfx">WAIT…</span>
-              <svg viewBox="0 0 520 310" role="img" aria-label="A close view of an angled handwritten mark appearing on a sheet of paper">
-                <rect width="520" height="310" fill="#dce9f3"/>
-                <path d="M0 50L520 10M0 110L520 70M0 170L520 130M0 230L520 190" stroke="#fff" stroke-width="2" opacity=".55"/>
-                <g transform="rotate(-7 266 155)">
-                  <rect x="76" y="31" width="368" height="244" rx="3" fill="#211b2a" opacity=".15" transform="translate(8 9)"/>
-                  <rect x="76" y="31" width="368" height="244" rx="3" fill="#fbf8f2" stroke="#211b2a" stroke-width="5"/>
-                  <path d="M99 82H418M99 121H418M99 160H418M99 199H418" stroke="#d9ccf1" stroke-width="2"/>
-                  <text x="139" y="178" fill="#211b2a" font-family="Barlow Condensed,Impact,sans-serif" font-size="78" font-weight="900" letter-spacing="-4">ZERO</text>
-                  <path d="M132 191Q243 202 377 184" fill="none" stroke="#e84b62" stroke-width="5" stroke-linecap="round"/>
-                </g>
-                <path d="M409 39L462 91L446 111L392 58Z" fill="#f2c56b" stroke="#211b2a" stroke-width="5"/>
-                <path d="M392 58L446 111L434 123L380 70Z" fill="#211b2a"/>
-                <path d="M381 71L434 123L369 102Z" fill="#d9aa87" stroke="#211b2a" stroke-width="4"/>
-                <path class="drawn-line" d="M399 145Q452 137 476 165" fill="none" stroke="#e84b62" stroke-width="4" stroke-linecap="round"/>
-                <text x="27" y="286" fill="#211b2a" font-family="monospace" font-size="10" letter-spacing="2">NOT A LOGO. NOT YET.</text>
-              </svg>
+              <img src="./assets/origin/chapter-03.webp" alt="A close-up of a hand writing angular letters in a spiral sketchbook with a black pen." loading="lazy" decoding="async">
+              <span class="origin-stamp">CHAPTER 03</span>
+              <span class="origin-sfx">SCRATCH!</span>
             </div>
-            <div class="origin-copy"><div class="origin-chapter">Chapter 03 · The accidental mark</div><h3>It wasn't<br>planned.</h3><p>He often wrote with small, sharp angles. One day, while simply writing, the word ZERO appeared in that familiar hand. Then the thought arrived: what if this became a logo?</p><span class="origin-si" lang="si">පොඩි ඇන්ගල් තියෙන ඔහුගේ අත්අකුරුවලින් ZERO ලියවුණා. ඒක ලෝගෝ එකක් කරන්න පුළුවන් නේද කියන අදහස එතැනින් ආවා.</span></div>
+            <div class="origin-copy">
+              <div class="origin-chapter">03 / The accidental mark</div>
+              <h3>The accidental<br>mark.</h3>
+              <p>He wrote with a slight angle. One day, the letters <strong>ZERO</strong> appeared on the page in a shape that felt different — almost like it had been waiting there.</p>
+              <p class="origin-si" lang="si">ඔහු අකුරු ලිව්වේ පොඩි ඇලයකින්. දවසක් <strong>ZERO</strong> කියන අකුරු ඒ පුරුදු අත්අකුරු අතරින් වෙනස් හැඩයකින් මතු වුණා. ඒක කලින් ඉඳන්ම එතැන තිබුණා වගේ.</p>
+            </div>
           </article>
 
-          <article class="origin-panel reveal" data-delay="1">
+          <article class="origin-panel origin-four reveal" data-delay="2">
             <div class="origin-art">
-              <span class="origin-sfx">SKETCH → INK</span>
-              <svg viewBox="0 0 520 350" role="img" aria-label="A pencil sketchbook drawing is refined with a pen, beside a laptop">
-                <rect width="520" height="350" fill="#ebe3d7"/>
-                <path d="M0 292Q145 249 267 292T520 285V350H0Z" fill="#d9ccf1"/>
-                <g transform="rotate(-6 180 170)">
-                  <rect x="36" y="53" width="275" height="220" rx="4" fill="#211b2a" opacity=".13" transform="translate(7 8)"/>
-                  <rect x="36" y="53" width="275" height="220" rx="4" fill="#fbf8f2" stroke="#211b2a" stroke-width="5"/>
-                  <path d="M66 91H280M66 229H280" stroke="#d9ccf1" stroke-width="2"/>
-                  <path d="M94 169L145 111L211 111L164 169L224 213L154 213Z" fill="none" stroke="#8c8290" stroke-width="5" stroke-linejoin="round" stroke-dasharray="5 5"/>
-                  <path class="drawn-line" d="M101 174L150 118L217 117L169 174L230 219L159 218" fill="none" stroke="#211b2a" stroke-width="4" stroke-linejoin="round"/>
-                  <path d="M57 67V257" stroke="#e84b62" stroke-width="3"/>
-                  <text x="68" y="250" fill="#8c8290" font-size="9" font-family="monospace">FIRST ROUGH DRAFT</text>
-                </g>
-                <g transform="translate(332 84) rotate(12)">
-                  <path d="M0 0L19 -12L115 214L95 226Z" fill="#211b2a" stroke="#211b2a" stroke-width="4"/>
-                  <path d="M0 0L19 -12L27 8L8 17Z" fill="#e84b62"/>
-                  <path d="M95 226L115 214L117 246Z" fill="#d9aa87" stroke="#211b2a" stroke-width="3"/>
-                </g>
-                <path d="M322 291H471L495 320H296Z" fill="#211b2a"/>
-                <path d="M340 280H455L471 291H322Z" fill="#bba5e4" stroke="#211b2a" stroke-width="4"/>
-                <text x="350" y="304" fill="#fff" font-size="9" font-family="monospace">PEN APP</text>
-                <text x="22" y="29" fill="#211b2a" font-family="monospace" font-size="11" letter-spacing="2">NO TOOLS. NO EXPERIENCE. JUST A SKETCHBOOK.</text>
-              </svg>
+              <img src="./assets/origin/chapter-04.webp" alt="The artist carefully sketches an original symbol in a notebook using a pencil and pen." loading="lazy" decoding="async">
+              <span class="origin-stamp">CHAPTER 04</span>
+              <span class="origin-sfx">DRAWN!</span>
             </div>
-            <div class="origin-copy"><div class="origin-chapter">Chapter 04 · Made by hand</div><h3>Pencil first.<br>Then precision.</h3><p>With no tools or experience, he opened a sketchbook and drew a rough version in pencil, then fixed its shape with a pen. Later, AI and background-removal tools left unwanted traces. So he redrew only the mark from scratch in a laptop pen app and filled it white.</p><span class="origin-si" lang="si">ටූල් හෝ අත්දැකීම් නැතිව පැන්සලෙන් දළ සටහන ඇඳලා, පෑනෙන් හැඩය තහවුරු කළා. පසුබිම ඉවත් කරන ටූල්ස් අසාර්ථක වුණාම, ලැප්ටොප් pen app එකෙන් හැඩය ආයෙමත් ඇඳලා සුදු පාටින් පිරෙව්වා.</span></div>
+            <div class="origin-copy">
+              <div class="origin-chapter">04 / Made by hand</div>
+              <h3>Made<br>by hand.</h3>
+              <p>There was no plan, no special equipment and no experience. Just a sketchbook and a pencil. He shaped the idea by hand, then went over its final lines with a pen.</p>
+              <p class="origin-si" lang="si">සැලැස්මක්වත්, විශේෂ උපකරණවත්, අත්දැකීමක්වත් තිබුණේ නැහැ. තිබුණේ චිත්‍ර පොතක් සහ පැන්සලක් විතරයි. ඔහු අතින්ම අදහසට හැඩයක් දීලා, පෑනෙන් අන්තිම රේඛා තද කළා.</p>
+            </div>
           </article>
 
-          <article class="origin-panel reveal" data-delay="2">
+          <article class="origin-panel origin-final reveal" data-delay="3">
             <div class="origin-art">
-              <svg viewBox="0 0 520 350" role="img" aria-label="The completed wordmark is revealed in a burst of comic-book energy, with the creator beside it">
-                <defs><radialGradient id="os5burst"><stop stop-color="#f2c56b"/><stop offset=".48" stop-color="#e84b62"/><stop offset="1" stop-color="#59345f"/></radialGradient></defs>
-                <rect width="520" height="350" fill="url(#os5burst)"/>
-                <g stroke="#fff" stroke-width="3" opacity=".45"><path d="M260 0L275 82M75 10L183 116M0 130L138 164M506 50L370 141M514 270L368 210M43 340L185 230M260 350L265 250"/></g>
-                <circle cx="269" cy="174" r="119" fill="none" stroke="#f2c56b" stroke-width="4" opacity=".8"/>
-                <circle cx="269" cy="174" r="94" fill="none" stroke="#fff" stroke-width="2" opacity=".8" stroke-dasharray="5 8"/>
-                <g class="origin-boy" stroke="#211b2a" stroke-width="6" stroke-linejoin="round">
-                  <path d="M35 266Q45 216 86 213Q126 216 139 270L144 350H20Z" fill="#5b4775"/>
-                  <circle cx="88" cy="183" r="37" fill="#d9aa87"/>
-                  <path d="M52 184Q43 136 84 137Q125 130 130 171L113 159L91 153L75 167L54 163Z" fill="#211b2a"/>
-                  <path d="M54 227L88 252L119 225" fill="none" stroke="#bba5e4" stroke-width="8"/>
-                </g>
-                <g fill="#fff"><path d="M410 63L418 84L439 92L418 100L410 121L402 100L381 92L402 84Z"/><path d="M166 50L172 64L186 70L172 76L166 90L160 76L146 70L160 64Z"/><path d="M459 210L465 223L478 229L465 235L459 248L453 235L440 229L453 223Z"/></g>
-                <text x="24" y="31" fill="#fff" font-family="monospace" font-size="11" letter-spacing="2">THE LAST PAGE</text>
-              </svg>
+              <img src="./assets/origin/chapter-05.webp" alt="The young artist looks confidently at a finished abstract white emblem on his laptop, with a cosmic world glowing behind him." loading="lazy" decoding="async">
+              <span class="origin-stamp">FINAL CHAPTER</span>
             </div>
-            <div class="origin-copy"><div class="origin-chapter">Chapter 05 · The reveal</div><h3>And the name was…</h3><span class="origin-wordmark">UNY<span>ZERO</span></span><p>Born from a love of the universe, a name that was already taken, and a mark drawn by hand. His photo-editing skills were still growing — but he made the vision real.</p><span class="origin-si" lang="si">විශ්වයට තිබුණු ආසාවත්, අත්අකුරෙන් උපන් ලකුණත් එකතු වෙලා නමක් වුණා. Editing දැනුම අඩු වුණත්, ඔහු තමන්ගේ දැක්ම සැබෑ කළා.</span><span class="origin-tagline">Your vision, your creation!</span><span class="origin-final-stamp">UNYZERO · ORIGIN / 001</span></div>
+            <div class="origin-copy">
+              <div class="origin-chapter">05 / The reveal</div>
+              <p class="origin-pretitle">A name made from two ideas.</p>
+              <h3 class="origin-wordmark">Uny<span>ZERO</span></h3>
+              <p>AI and background-removal tools still left unwanted traces. So he redrew only the shape from scratch in a pen app on his laptop and filled it white. His editing skills were still growing — but the vision was already real.</p>
+              <p class="origin-si" lang="si">AI සහ background remove ටූල්ස් පාවිච්චි කළත් පසුබිමේ කොටස් ඉතිරි වුණා. ඒ නිසා ලැප්ටොප් එකේ pen app එකකින් හැඩය මුල සිට නැවත ඇඳලා සුදු පාටින් පිරෙව්වා. Photo editing තවම දියුණු වෙමින් තිබුණත්, ඔහුගේ දැක්ම සැබෑවක් වෙලා තිබුණා.</p>
+              <div class="origin-tagline">Your vision, your creation!</div>
+              <span class="origin-final-stamp">The story behind the name.</span>
+            </div>
           </article>
         </div>
-        <div class="comic-foot reveal"><span><strong>✦</strong> Five chapters. One handmade beginning. <span class="story-note">Every mark starts somewhere.</span></span><span>The final panel holds the answer ↓</span></div>
+
+        <div class="comic-foot reveal"><span><strong>✦</strong> One small idea. Five chapters. A universe still growing.</span><span class="story-note">The next chapter is yours ↓</span></div>
       </div>
     </section>
 
