@@ -20,6 +20,12 @@ html body .topbar{position:static}
 .pv-tags i{font-style:normal;border:2px solid #211b2a;background:#fbf8f2;padding:4px 10px}
 .pv .u-btn{display:inline-block}
 .pv .u-btn.off{background:#ebe3d7;color:#716978;box-shadow:none;translate:none}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px;margin-top:40px}
+.pv-box{background:#fbf8f2;border:2px solid #211b2a;box-shadow:7px 7px 0 #211b2a;padding:22px}
+.pv-box h2{margin:0 0 12px;font:900 32px/1 var(--display,Impact);text-transform:uppercase;border-bottom:3px solid #e84b62;padding-bottom:8px}
+.pv-box ul{margin:0;padding-left:20px}.pv-box li{margin:8px 0}
+.pv-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:2px dashed #21182a33;font:13px var(--mono,monospace)}
+.pv-pager{display:flex;justify-content:space-between;gap:16px;margin-top:40px}
 </style>
 </head>
 <body>
@@ -27,6 +33,20 @@ html body .topbar{position:static}
 <script>
 // විස්තර ගන්නේ index.html එකේ card එකෙන්. අලුත් project එකකට card එකක් විතරක් දාන්න.
 // Card link: preview.html?id=NAME   Game folder: NAME/play/
+// Project එකකට විස්තර: id එකෙන් entry එකක් දාන්න
+const DETAILS = {
+ app01: {version:"v2.4.0", about:"A sample creative coding space for trying shaders and canvas ideas.", features:["Real-time GLSL & Canvas shader sandbox", "Obsidian ink-contrast syntax theme", "Instant command sigil palette (Ctrl+K)", "Zero-latency local project snapshots"]},
+ app02: {version:"v1.9.2", about:"A sample notebook app for linked notes and focus sessions.", features:["Bidirectional wiki-links & graph view", "Taisho Washi & Night Mist dual themes", "Focus Breathing Pomodoro timer", "Instant Markdown & PDF scroll export"]},
+ app03: {version:"v1.5.0", about:"A sample budget tracker where savings goals grow a small garden.", features:["Spirit-Stone savings streak & milestones", "Witty System-UI budget alerts", "Visual cashflow breakdown", "Offline-first encrypted ledger"]},
+ app04: {version:"v3.0.1", about:"A sample media hub for watchlists and playlists.", features:["Seasonal watchlist & episode progress", "Audio-reactive crimson waveform player", "Sakuga timestamp bookmarking", "Keyboard-driven theater mode"]},
+ app05: {version:"v1.2.0", about:"A sample portal for sharing builds and screenshots.", features:["Drag-and-drop asset staging", "One-click shareable route links", "Auto-expiring lantern links", "Lightweight zero-bloat interface"]},
+ game01: {version:"v1.4.0", about:"A sample arena fighting game built around timing.", features:["60 FPS canvas combat", "Precision timing hits", "Stage transformations", "2-player and boss modes"]},
+ game02: {version:"v1.1.8", about:"A sample boss rush game with sword parries.", features:["Sword deflect system", "5 boss fights", "Water and mist trails", "No-hit challenge"]},
+ game03: {version:"v0.9.5", about:"A sample action RPG with a cheeky young hero.", features:["Charge meter from taunts", "Sword and charm combat", "Upgrade skill tree", "Endless dungeon mode"]},
+ game04: {version:"v2.0.0", about:"A sample night mountain racing game.", features:["Arcade-tight drift physics", "Cel-shaded midnight touge tracks", "Ghost replay leaderboards", "Custom anime livery & rim-glow"]},
+ game05: {version:"v1.0.4", about:"A sample turn-based strategy game.", features:["Isometric grid tactical combat", "Elemental seal-pillar chain reactions", "12 handcrafted exorcism stages", "Quick-save mid-battle turns"]}
+};
+
 (async () => {
   const main = document.getElementById('pv');
   const add = (tag, cls, text, parent = main) => {
@@ -64,14 +84,38 @@ html body .topbar{position:static}
 
     add('h1', '', title);
     add('div', 'pv-jp', get('.u-title span'));
-    // දිග විස්තරයක් ඕන නම් card එකට data-long="..." දාන්න
-    add('p', 'pv-text', card.dataset.long || get('.card-body p'));
+    add('p', 'pv-text', DETAILS[id]?.about || get('.card-body p'));
     const tags = add('div', 'pv-tags');
     card.querySelectorAll('.u-foot i').forEach(t => add('i', '', t.textContent, tags));
 
     // card එකේ "pending" class එක අයින් කළාම Play button එක වැඩ කරයි
     if (card.querySelector('.status.pending')) add('span', 'u-btn off', 'Coming soon');
     else add('a', 'u-btn a', 'PLAY →').href = `./${id}/play/`;
+
+    const grid = add('div', 'pv-grid');
+    const info = DETAILS[id] || {};
+    if (info.features) {
+      const box = add('section', 'pv-box', '', grid);
+      add('h2', '', 'Features', box);
+      const ul = add('ul', '', '', box);
+      info.features.forEach(f => add('li', '', f, ul));
+    }
+    const spec = add('section', 'pv-box', '', grid);
+    add('h2', '', 'Details', spec);
+    [['Type', get('.card-meta span')], ['Version', info.version],
+     ['Status', get('.status')], ['Path', `/apps/${id}/play/`]].forEach(([k, v]) => {
+      if (!v) return;
+      const row = add('div', 'pv-row', '', spec);
+      add('span', '', k, row); add('b', '', v, row);
+    });
+
+    const all = [...home.querySelectorAll('.u-card[href*="?id="]')];
+    const at = all.indexOf(card), pager = add('nav', 'pv-pager');
+    [[-1, '← '], [1, '']].forEach(([step, arrow]) => {
+      const c = all[(at + step + all.length) % all.length];
+      const name = c.querySelector('h3').textContent;
+      add('a', 'pv-back', step < 0 ? arrow + name : name + ' →', pager).href = c.getAttribute('href');
+    });
   } catch (e) {
     add('p', 'pv-text', 'Could not load this page. Please refresh.');
   } finally {
