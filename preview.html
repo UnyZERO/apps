@@ -10,19 +10,18 @@ body.ready{visibility:visible}
 html body .topbar{position:static}
 .pv{padding:24px 0 70px;min-height:60vh}
 .pv-back{font:700 13px var(--mono,monospace)}
-.pv-hero{margin-top:18px;border:3px solid #211b2a;box-shadow:10px 10px 0 #bba5e4;background:#211b2a;color:#f4efe6}
-.pv-cover{position:relative;height:clamp(200px,34vw,400px);overflow:hidden;border-bottom:5px solid #e84b62}
-.pv-cover img{width:100%;height:100%;object-fit:cover}
+.pv-cover{position:relative;margin-top:18px;height:clamp(260px,38vw,440px);overflow:hidden;background:#211b2a;border:3px solid #211b2a;box-shadow:10px 10px 0 #bba5e4}
+.pv-cover>img{width:100%;height:100%;object-fit:cover}
 .pv-cover .cover-stamp{font-size:12px}
-.pv-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding:22px 28px 26px}
-.pv-info{flex:1 1 320px;min-width:0}
-.pv h1{font:900 clamp(40px,6vw,72px)/.95 var(--display,Impact);text-transform:uppercase;margin:0;overflow-wrap:anywhere}
-.pv-jp{color:#bba5e4;font-weight:700;font-size:14px}
-.pv-text{max-width:60ch;margin:10px 0 14px}
-.pv-tags{display:flex;flex-wrap:wrap;gap:8px;font:700 11px var(--mono,monospace)}
-.pv-tags i{font-style:normal;border:1px solid #bba5e4;color:#d9ccf1;padding:3px 9px}
-.pv .u-btn{margin-left:auto;display:inline-block;color:#fff;border-color:#f4efe6}
-.pv .u-btn.off{background:transparent;color:#d9ccf1;border-style:dashed;box-shadow:none;translate:none}
+.pv-over{position:absolute;left:22px;right:22px;bottom:18px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.pv-info{flex:1 1 220px;min-width:0}
+.pv h1{font:900 clamp(48px,9vw,100px)/.95 var(--display,Impact);text-transform:uppercase;margin:34px 0 4px;overflow-wrap:anywhere}
+.pv-jp{color:#e84b62;font-weight:700}
+.pv-text{max-width:60ch;margin:0 0 10px;color:#fff;font-size:18px;text-shadow:0 1px 4px #000}
+.pv-tags{display:flex;flex-wrap:wrap;gap:10px;font:700 12px var(--mono,monospace)}
+.pv-tags i{font-style:normal;border:2px solid #211b2a;background:#fbf8f2;padding:4px 10px}
+.pv .u-btn{margin-left:auto;display:inline-block}
+.pv .u-btn.off{background:#ebe3d7;color:#716978;box-shadow:none;translate:none}
 .pv-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px;margin-top:48px;align-items:start}
 .pv h2{margin:0 0 16px;font:900 34px/1 var(--display,Impact);text-transform:uppercase}
 .pv h2::after{content:"";display:block;margin-top:10px;border-top:4px dashed #e84b62;width:90px}
@@ -33,7 +32,7 @@ html body .topbar{position:static}
 .pv-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #211b2a40;font:12px var(--mono,monospace);text-align:right}
 .pv-pager{display:flex;justify-content:space-between;gap:14px;margin-top:52px;padding-top:24px;border-top:4px dashed #211b2a}
 .pv-pager a{border:2px solid #211b2a;background:#fff;box-shadow:4px 4px 0 #bba5e4;padding:9px 16px;transform:skewX(-6deg)}
-@media(max-width:760px){.pv-grid{grid-template-columns:minmax(0,1fr)}.pv-bar{padding:18px}}
+@media(max-width:760px){.pv-grid{grid-template-columns:minmax(0,1fr)}.pv-over{left:12px;right:12px;bottom:12px}}
 </style>
 </head>
 <body>
@@ -85,19 +84,18 @@ const DETAILS = {
     const title = get('h3');
     document.title = title + ' — UnyZERO';
 
-    const hero = add('section', 'pv-hero');
-    const cover = add('div', 'pv-cover', '', hero);
+    const cover = add('div', 'pv-cover');
     const img = card.querySelector('.cover img');
     if (img) { const i = add('img', '', '', cover); i.src = img.getAttribute('src'); i.alt = title; }
     add('span', 'cover-stamp', get('.cover-stamp'), cover);
 
-    const bar = add('div', 'pv-bar', '', hero);
+    const bar = add('div', 'pv-over', '', cover);
     const text = add('div', 'pv-info', '', bar);
-    add('h1', '', title, text);
-    add('div', 'pv-jp', get('.u-title span'), text);
     add('p', 'pv-text', DETAILS[id]?.about || get('.card-body p'), text);
     const tags = add('div', 'pv-tags', '', text);
     card.querySelectorAll('.u-foot i').forEach(t => add('i', '', t.textContent, tags));
+    add('h1', '', title);
+    add('div', 'pv-jp', get('.u-title span'));
 
     // card එකේ "pending" class එක අයින් කළාම button එක වැඩ කරයි
     const isApp = !!card.closest('#apps');
